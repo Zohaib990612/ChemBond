@@ -1,0 +1,24 @@
+name: Seed game file
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add index.html if missing
+        run: |
+          if [ ! -f index.html ]; then
+            curl -fsSL "https://envs.sh/byENcgDr.html" -o index.html
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html
+            git commit -m "Add ChemBond game (index.html)"
+            git push
+          fi
